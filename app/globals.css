@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Fortune Tales design tokens
+   Ink & gold, tuned for an "illuminated storybook" feel.
+   --------------------------------------------------------------- */
+:root {
+  --ink: #0a0a0c;
+  --ink-panel: #131316;
+  --parchment: #f8f5ec;
+  --parchment-dim: #a8a294;
+  --gold: #d4af37;
+  --gold-bright: #f4d675;
+  --wine: #7a2331;
+  --hairline: rgba(212, 175, 55, 0.14);
+
+  /* Warm, light palette used by the homepage's storefront-style layout.
+     Kept separate from the ink/gold theme above so the rest of the site
+     is unaffected. */
+  --forest: #1f3d2b;
+  --forest-light: #2a4f38;
+  --cream: #f7f3ec;
+  --cream-card: #f0eae1;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-panel: var(--ink-panel);
+  --color-parchment: var(--parchment);
+  --color-parchment-dim: var(--parchment-dim);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-wine: var(--wine);
+  --color-forest: var(--forest);
+  --color-forest-light: var(--forest-light);
+  --color-cream: var(--cream);
+  --color-cream-card: var(--cream-card);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Slow ambient drift for hero glow — paused entirely for users who
+   prefer reduced motion. */
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(2%, -3%) scale(1.06);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-drift {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
